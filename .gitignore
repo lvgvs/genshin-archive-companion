@@ -6,3 +6,7 @@ __pycache__/
 !.env.example
 *.log
 /dist/
+profile.json
+profile.local.json
+.genshin-archive-companion/
+*.profile-backup.json

@@ -101,7 +101,8 @@ class PackageTests(unittest.TestCase):
         en, tr = text("README.md"), text("README.tr.md")
         pairs = (
             ("What it does", "Neler yapar?"), ("Requirements", "Gereksinimler"),
-            ("Setup", "Kurulum"), ("MCP updates", "MCP güncellemeleri"),
+            ("Setup", "Kurulum"), ("Persistence across conversations", "Sohbetler arası kalıcılık"),
+            ("MCP updates", "MCP güncellemeleri"),
             ("Privacy and limits", "Gizlilik ve sınırlar"), ("Files", "Dosyalar"),
             ("Development", "Geliştirme"), ("License", "Lisans"),
         )
