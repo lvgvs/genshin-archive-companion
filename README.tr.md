@@ -2,78 +2,80 @@
 
 [English](README.md)
 
-[Genshin Archive](https://github.com/lvgvs/genshin-archive) için tamamlayıcı bir yapay zeka skill'i. Asistanın arşivdeki hesap verilerini kullanarak Genshin Impact takım, build, ekipman ve yatırım sorularını yanıtlamasına yönelik çalışma kuralları içerir.
-
 > [!NOTE]
-> Hermes Agent üzerinden GPT-6.1 Sol'un yapay zeka desteğiyle geliştirildi. Talimatlar asistanın çalışma biçimini iyileştirebilir ancak her kurala uymasını veya oyun hesaplarını doğru yapmasını garanti etmez.
+> Hermes Agent üzerinden GPT-6.1 Sol'un yapay zeka desteğiyle geliştirildi. Asistan talimatları atlayabilir veya yanlış formül kullanabilir. Bir öneriye güvenmeden önce dayandığı varsayımları kontrol et.
+
+[Genshin Archive](https://github.com/lvgvs/genshin-archive) için tamamlayıcı bir yapay zeka skill'i. Asistanın arşivdeki hesap verilerini kullanarak Genshin Impact takımlarını, build'lerini ve ekipmanını değerlendirmesi, yatırım planı önermesi için çalışma kuralları içerir.
 
 ## Neler yapar?
 
-- Bağlı Genshin Archive MCP'sinden soruyla ilgili karakter, build, geçmiş, etiket ve ekipman verilerini okur.
-- Veriyi güncel veya eksiksiz kabul etmeden önce kaynağını, tarihini ve envanter kapsamını kontrol eder.
-- Yeni farm önermeden önce eldeki ekipmanı karşılaştırır, takımların ortak ekipman ihtiyacını kontrol eder, mevcut sonuçlarla belirsiz geliştirmeleri ayırır.
-- Türetilen sayılar için kod çalıştırmayı, hesap modeli için de karaktere ve soruya uygun yöntem seçmeyi zorunlu tutar.
-- Hazır bir oyuncu profili varsaymak yerine senin hedeflerini, harcama sınırlarını, sevdiğin karakterleri, dilini ve spoiler tercihlerini esas alır.
-- Yalnız açıkça istediğin ve bağlı sunucunun desteklediği etiket işlemlerine izin verir. İşlem sonrasında sonucu tekrar okutarak doğrulatır.
+- Genshin Archive MCP'sinden soruyla ilgili karakterleri, build'leri, geçmişi, etiketleri ve ekipmanı okuyup kayıt tarihlerini ve veri kapsamını kontrol eder.
+- Yeni farm önermeden önce eldeki parçaları karşılaştırır. Takımların aynı ekipmana ihtiyaç duyup duymadığını kontrol eder.
+- Asistanın hesapları kodla yapmasını, formülleri de karaktere ve soruya göre seçmesini ister.
+- Mevcut sonuçları, belirsiz geliştirmeleri ve en iyi ihtimali ayrı değerlendirir.
+- Hedeflerini, harcama sınırlarını, sevdiğin karakterleri ve spoiler tercihlerini esas alır. Gereken bir bilgi eksikse sana sorar.
+- İstediğin etiket değişikliğinin MCP'de desteklenip desteklenmediğini kontrol eder. İşlemden sonra sonucu tekrar okuyup doğrular.
 
-Paket, Markdown talimatlarından, boş bir kişisel profil şablonu/şemasından ve paket kontrol testlerinden oluşur. Hesap veritabanı, oyun dosyası, scanner, hazır hasar hesaplayıcı veya MCP sunucusu içermez. Genshin Archive'ı kurmaz veya değiştirmez.
+Paket, skill talimatları, boş bir tercih profili şablonu, şema ve çevrimdışı testler içerir. Genshin Archive bağlantısını ve asistanın araçlarını sen kurarsın. Pakette oyun dosyası, scanner veya hazır hasar hesaplayıcı yoktur. Genshin Archive'ı kurmaz ya da değiştirmez.
 
 ## Gereksinimler
 
-`SKILL.md` ile referans dosyalarını okuyabilen ve Genshin Archive MCP'sini çağırabilen bir yapay zeka ortamı kullan. Sayısal analiz için Python sandbox'ı veya terminal gibi bir kod çalıştırma aracı da gerekir. Oyun mekaniklerine dayanan öneriler için web araştırması ya da senin sağladığın güncel kaynaklar gerekir.
+Kullandığın yapay zeka istemcisi `SKILL.md` ile referans dosyalarını okuyabilmeli ve Genshin Archive MCP'sini çağırabilmeli. Hesaplar için Python sandbox'ı veya terminal gibi bir kod çalıştırma aracı gerekir. Oyun mekaniklerine dayanan önerilerde web araştırması ya da senin sağladığın güncel kaynaklar da gerekir.
 
-Talimatlar Hermes'e özel araç adları yerine gerekli yetenekleri tarif eder. Bu, taşınabilir bir tasarım tercihidir; her yapay zeka istemcisinde test edildiği anlamına gelmez. Codex, Claude Code ve Antigravity kurulum yolları [istemci kurulumunda](references/clients.md) yer alır. Belgelenmiş skill desteği ile yeni sohbetlerde gerçek çalışma testi farklıdır; gerçek istemci kabul testleri henüz bekliyor.
+Codex, Claude Code ve Antigravity'nin belgelerinde belirtilen skill yolları [istemci kurulumunda](references/clients.md) yer alır. Bu istemcilerde yeni sohbet ve uçtan uca kullanım testleri henüz bekliyor. Talimatlar Hermes'e özel araç adlarına bağlı kalmadan gereken yetenekleri tarif eder.
 
-Kod çalıştırma yoksa asistan türetilmiş sayılar yerine kaynaklı bilgileri ve nitel önerileri sunmalı. MCP yoksa eksik bağlantıyı açıklayıp açıkça sağladığın bir dışa aktarım dosyasını veya gerekli bilgileri istemeli. Dışa aktarım dosyasını canlı arşiv bağlantısı gibi sunmamalı.
+Kod çalıştırma yoksa asistan sayıları kendisi hesaplamadan kaynaklı bilgi ve nitel öneri sunmalı. MCP yoksa gereken veriyi veya dışa aktarım dosyasını istemeli, bu dosyayı da tarihli bir kaynak olarak belirtmeli.
 
 ## Kurulum
 
-1. Genshin Archive'ı kurup MCP'sini kullandığın yapay zeka ortamının desteklediği bağlantı ayarlarından bağla. Endpoint ve kimlik doğrulama için uygulamanın güncel belgelerini izle. Kimlik bilgilerini sohbete veya bu depoya yapıştırma.
-2. Bu depoyu indir; `SKILL.md`, `references/` ve `resources/` klasörlerini birlikte tut. Ortamın skill klasörlerini destekliyorsa kendi belgelerindeki kurulum yöntemiyle klasörü ekle. Desteklemiyorsa dosyaları sunduğu talimat/dosya mekanizmasıyla verip gerektiğinde referansları okumasını iste.
-3. Hesaplar için kod çalıştırmayı, güncel mekaniklerin kontrolü için gerektiğinde web araştırmasını aç. Araçları açmadan önce kodun çalışacağı ortamın izinlerini incele.
-4. Asistandan MCP üzerinden erişebildiği profilleri listelemesini ve kullanmak istediğin hesabı belirlemesini iste. Değişiklik istemeden önce salt okunur bir build veya etiket sorgusunu dene.
+1. Genshin Archive MCP'sini yapay zeka istemcinin bağlantı ayarlarından bağla. Endpoint ve kimlik doğrulama için uygulamanın güncel belgelerini izle. Kimlik bilgilerini sohbete veya bu depoya koyma.
+2. Skill'i istemcinin belgelerinde anlatılan yöntemle kur. `SKILL.md`, `references/` ve `resources/` birlikte kalmalı. İstemcin skill klasörlerini desteklemiyorsa bu dosyaları talimat veya dosya ekleme yöntemiyle ver.
+3. Hesaplar için kod çalıştırmayı, gerektiğinde de web araştırmasını aç. Araçları açmadan önce izinlerini incele.
+4. Asistandan hesabını MCP üzerinden belirlemesini iste. Değişiklik istemeden önce salt okunur bir build veya etiket sorgusuyla başla.
 
-İlk istek için örnek:
+Örnek istek:
 
-> Genshin Archive Companion'ı kullan. Hesabımı MCP'den belirle, ilgili build'i ve kaynak tarihini oku, sahip olduğum ekipmanla iyileştirme öner. Gereken hesapları kodla yap. Ben istemeden etiketleri değiştirme veya veriyi yenileme.
+> Genshin Archive Companion'ı kullan. Hesabımı MCP'den belirle, ilgili build'i ve kaynak tarihini oku. Sahip olduğum ekipmanla iyileştirme öner. Gereken hesapları kodla yap. Ben istemeden etiketleri değiştirme veya veriyi yenileme.
 
-Skill talimatları İngilizcedir; asistan senin dilinde yanıt vermeli. Karar için gereken hedef, tercih veya hesap bilgisi eldeki veride yoksa varsayım üretmek yerine sana sormalı. Konuyla ilgisiz bir anket doldurmanı istememeli. İki README de aynı kurulumu ve sınırları anlatır.
+Skill İngilizce yazılmıştır. Asistan senin dilinde yanıt vermeli. Eksik bir hedef, tercih veya hesap bilgisi cevabı değiştiriyorsa yalnız bunu sormalı. Baştan bütün bir anket doldurman gerekmez.
 
 ## Sohbetler arası kalıcılık
 
-Kullanıcı tercihleri ortak skill dosyasına yazılmaz. Ajan her yeni kullanımda [kişisel profil protokolünü](references/persistence.md) izleyip çalıştığı makinedeki `~/.genshin-archive-companion/` klasöründen `profile.json` dosyasını okur. Pakete ait isteğe bağlı `GENSHIN_COMPANION_HOME` ortam değişkeniyle başka bir mutlak klasör seçilebilir. Bu bir dosya protokolüdür; herhangi bir istemcinin yerleşik bellek özelliği değildir.
+Asistan, izin verdiğinde kalıcı tercihlerini çalıştığı makinedeki `~/.genshin-archive-companion/` klasöründe ayrı bir `profile.json` dosyasına kaydeder. İsteğe bağlı `GENSHIN_COMPANION_HOME` ortam değişkeniyle başka bir mutlak klasör seçebilirsin. Dosyanın nasıl okunup güncelleneceği [profil protokolünde](references/persistence.md) yazılıdır.
 
-İlk kullanımda ajan profil oluşturmadan önce izin ister ve yalnız onayladığın kalıcı tercihleri kaydeder. Bilinmeyen alanları boş bırakır, yalnız gerektiğinde sorar. Hesaba özel tercihler ayrıdır; build/envanter verisi Archive’da kalır. Sonraki sohbetlerde skill değiştirilmeden ve eski sohbet sürdürülmeden kayıtlı tercihler okunur.
+Asistan her yeni kullanımda önceki sohbete güvenmek yerine kayıtlı tercihleri okur. Profil oluşturmadan önce izin ister, yalnız onayladığın tercihleri kaydeder ve bilinmeyen alanları boş bırakır. Hesaba özel tercihler ayrı tutulur. Build ve envanter verileri Archive'da kalır.
 
-Codex, Claude Code ve Antigravity, aynı çalışma makinesindeki klasöre erişebiliyorsa aynı dosyayı kullanabilir. Ayrı makineler, WSL, container’lar ve bulut oturumları dosyaları kendiliğinden paylaşmaz. Dosya erişimi reddedilirse kullanım o sohbetle sınırlı kalır; ajan bunu belirtmeli. Skill güncellemeleri kişisel profili ezmemeli. Bu kaynak paketi kurmak gerçek bir oyuncu profili oluşturmaz, istemci ayarlarını değiştirmez veya MCP’yi otomatik bağlamaz.
+Codex, Claude Code ve Antigravity aynı klasöre erişebiliyorsa ortak profil kullanabilir. Ayrı bilgisayarlar, WSL, container'lar ve bulut oturumları dosyaları kendiliğinden paylaşmaz. Dosyaya erişim reddedilirse asistan tercihlerin yalnız o sohbette kullanılabileceğini açıklamalı.
 
-Desteklenen keşif yolları ve izinle eklenebilen yönlendirmeler için [istemci kurulumuna](references/clients.md) bak. İki bağımsız sohbeti, tercih düzeltmelerini, hesap ayrımını ve istemciler arası okumayı [yeni sohbet kabul testiyle](tests/manual-clients.md) dene. Çevrimdışı testler yapıyı ve JSON davranışını kontrol eder; LLM’in talimatlara uyduğunu kanıtlamaz.
+Güncellemelerin profili ezmemesi ve dosyanın Git'e girmemesi için profili kurulu skill'in ve kaynak deponun dışında tut. Paketi kurmak oyuncu profili oluşturmaz, istemci ayarlarını değiştirmez veya MCP'yi otomatik bağlamaz. İzinle ekleyebileceğin yönlendirmeler [istemci kurulumunda](references/clients.md) anlatılır.
+
+Tercih kaydetmeyi, yeni sohbette okumayı, değiştirmeyi ve istemciler arasında paylaşmayı [istemci kabul listesiyle](tests/manual-clients.md) dene. Çevrimdışı testler, yapay zeka istemcisinin talimatlara uyduğunu kanıtlamaz.
 
 ## MCP güncellemeleri
 
-Asistan o an sunulan araç açıklamalarını ve parametre şemalarını incelemeli. Referanstaki araç adları sabit bir özellik listesi değil, başlangıç noktasıdır. Yeni işlemler sunuluyorsa ve yetki verdiysen kullanılabilir. Araç adları veya verilerin anlamı değişirse skill'in güncellenmesi gerekebilir.
+Asistan, bağlı sunucunun güncel araç açıklamalarını ve parametre şemalarını kontrol eder. Referanstaki araç adları başlangıç noktasıdır. Sunucu yeni bir işlem sunuyorsa ve sen yetki verdiysen kullanılabilir. Araç adları veya verilerin anlamı değiştiğinde skill'i güncellemek gerekebilir.
 
-Yeni araç tanımlarının yüklenmesi kullandığın ortama bağlıdır. Yalnız uygulamayı güncellemek, açık sohbetin yeni araçları gördüğünü kanıtlamaz. Skill kendisini veya uygulamayı güncellemez.
+Yeni araç tanımlarının ne zaman yükleneceğini istemcin belirler. Genshin Archive'ı güncellemek, açık sohbetin bunları yüklediğini kanıtlamaz. Skill kendisini veya uygulamayı güncellemez.
 
 ## Gizlilik ve sınırlar
 
-Yalnız görev için gereken hesap verilerini oku. Değişen hesap kayıtlarını ikinci bir belleğe/veritabanına kopyalamak yerine arşivde tut. Kalıcı tercihler izninle ayrı kişisel profilde tutulur. Oluşturulan profili kaynak depoya veya kurulum klasörüne koyma; Git dışında tut ve yalnız etkin asistanın okumasını istediğin alanları paylaş.
+Asistan yalnız sorduğun soru için gereken veriyi çekmeli. Değişen hesap kayıtlarını Archive'da, onayladığın kalıcı tercihleri kişisel profilde tut. Bu profili Git'e ekleme veya kurulum klasöründe saklama.
 
-Yapay zeka ortamın araç sonuçlarını model sağlayıcısına gönderebilir. Genshin Archive'ı kendin barındırman, bütün sohbeti tek başına yerel veya gizli hale getirmez. Hesap verilerini paylaşmadan önce ortamın ve sağlayıcının veri politikasını kontrol et. Token, parola ve çerezleri istemlere, üretilen script'lere, loglara veya depoya eklenen dosyalara koyma.
+Yapay zeka istemcin araç sonuçlarını model sağlayıcısına gönderebilir. Genshin Archive'ı kendin barındırman bütün sohbeti yerel hale getirmez. Hesap verilerini paylaşmadan önce istemcinin ve sağlayıcının veri politikasını kontrol et. Token, parola ve çerezleri istemlere, üretilen script'lere, loglara veya depoya eklenen dosyalara koyma.
 
-Arşiv verisi eski veya eksik olabilir. Envanter içe aktarımlarıyla karakter kayıtları farklı olabilir. Eksik alanlar otomatik olarak sıfır, görünmeyen eşya da otomatik olarak sahip olmadığın eşya sayılmaz.
+Arşiv kayıtları eski veya eksik olabilir. Envanter içe aktarımlarıyla karakter kayıtları farklı tarihleri yansıtabilir. Eksik alan sıfır yerine bilinmeyen bir değer olabilir. Arşivde görünmeyen bir eşyaya da sahip olabilirsin.
 
-Çalıştırılan kod yanlış formül veya varsayım kullanabilir. Bu paket simülatör değildir; en iyi build'i, kesin farm sonucunu veya endgame başarısını garanti etmez. İzinleri teknik olarak uygulayan bir güvenlik katmanı sunmaz; araç erişiminden kullandığın ortam ve sunucu sorumludur. Oyun kontrolü, otomatik hesap değişiklikleri, içe aktarma veya uygulama geliştirme yetkisi vermez.
+Kod sorunsuz çalışırken yanlış formül kullanabilir. Skill en iyi build'i, farm sonucunu veya endgame başarısını garanti etmez. Araç izinlerinden istemci ve sunucu sorumludur. Talimatlar oyunu kontrol etme, hesap verisini otomatik değiştirme, dosya içe aktarma veya uygulama geliştirme yetkisi vermez.
 
 ## Dosyalar
 
-- `SKILL.md`: giriş dosyası, iş akışı ve güvenlik sınırları.
+- `SKILL.md`: temel iş akışı ve sınırlar.
 - `references/mcp-data.md`: hesap seçimi, veri yorumlama ve yetkilendirilmiş yazma işlemleri.
-- `references/analysis.md`: hesaplama, ekipman, takım ve yatırım kuralları.
-- `references/persistence.md`: kişisel profil protokolü, izin ve güvenli güncelleme.
-- `references/clients.md`: Codex, Claude Code ve Antigravity kurulumu; belgelenmiş/gerçek çalışma durumu.
-- `resources/profile.example.json`, `resources/profile.schema.json`: oyuncu varsayımı içermeyen boş şablon ve şema.
-- `tests/`: çevrimdışı paket/profil kontrolleri ve elle uygulanacak istemci kabul listesi; oyun formüllerini test etmez.
+- `references/analysis.md`: hesaplar, ekipman, takımlar ve yatırım kararları.
+- `references/persistence.md`: profilin saklanması, izin ve güncellemeler.
+- `references/clients.md`: istemci kurulumu ve doğrulama durumu.
+- `resources/profile.example.json`, `resources/profile.schema.json`: boş profil şablonu ve şema.
+- `tests/`: çevrimdışı kontroller ve elle uygulanacak istemci kabul listesi. Oyun formüllerini test etmez.
 - `NOTICE`: köken ve atıf bilgileri.
 - `LICENSE`: MIT koşulları.
 
@@ -85,7 +87,7 @@ Depo kökünden Python 3.9 veya daha yenisiyle çevrimdışı kontrolleri çalı
 python3 -m unittest discover -s tests -v
 ```
 
-İki README'yi aynı içerikte tut. Kişisel hesap verisi, sabit karakter formülü veya ortama özel kimlik bilgisi ekleme. Bu paketteki değişiklikler, ayrı kurulmuş kişisel skill'leri güncellemez.
+İki README'yi birlikte güncelle. Kişisel hesap verilerini, sabit karakter formüllerini ve istemci kimlik bilgilerini pakete ekleme. Bu depoyu güncellemek ayrı kurulmuş kişisel skill'leri güncellemez.
 
 ## Lisans
 

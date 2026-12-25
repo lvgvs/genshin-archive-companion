@@ -2,78 +2,80 @@
 
 [Türkçe](README.tr.md)
 
-A complementary AI skill for [Genshin Archive](https://github.com/lvgvs/genshin-archive). It gives an assistant a workflow for using archived account data to answer Genshin Impact team, build, equipment and investment questions.
-
 > [!NOTE]
-> Developed with AI assistance from Hermes Agent using GPT-6.1 Sol. The instructions can improve an assistant's workflow, but cannot guarantee that it follows every rule or produces correct game calculations.
+> Developed with AI assistance from Hermes Agent using GPT-6.1 Sol. An assistant can still miss instructions or use the wrong formula. Check its assumptions before relying on a recommendation.
+
+A complementary AI skill for [Genshin Archive](https://github.com/lvgvs/genshin-archive). It guides an assistant through using your archived account data for Genshin Impact teams, builds, equipment comparisons and investment plans.
 
 ## What it does
 
-- Reads relevant roster, build, history, tag and equipment data through your connected Genshin Archive MCP.
-- Checks sources, timestamps and inventory coverage before treating data as current or complete.
-- Compares owned gear before recommending more farming, checks shared equipment across teams and separates current results from uncertain upgrades.
-- Requires executed code for derived numbers and a model suited to the character and question.
-- Uses your stated goals, spending constraints, preferred characters, language and spoiler limits instead of a preset player profile.
-- Allows explicitly requested tag operations only when the connected server exposes them, with readback verification.
+- Reads the relevant characters, builds, history, tags and equipment through Genshin Archive MCP, checking dates and data coverage.
+- Compares gear you own before recommending more farming and checks whether teams need the same equipment.
+- Requires the assistant to run calculations in code and choose formulas that fit the character and question.
+- Separates current results from uncertain upgrades and best-case outcomes.
+- Uses your goals, spending limits, favorite characters and spoiler preferences. If a needed detail is missing, it asks you.
+- Checks the available MCP tools before a requested tag change, then reads the result back to verify it.
 
-The package contains Markdown instructions, an empty private-profile template/schema and packaging tests. It includes no account database, game assets, scanner, bundled damage calculator or MCP server. It does not install or change Genshin Archive.
+The package contains skill instructions, an empty preference-profile template and schema, and offline tests. You supply the Genshin Archive connection and the assistant's tools. It includes no game assets, scanner or bundled damage calculator, and does not install or modify Genshin Archive.
 
 ## Requirements
 
-Use an AI host that can load `SKILL.md` and its reference files and call Genshin Archive MCP. Numerical analysis also requires code execution, such as a Python sandbox or terminal. Mechanics-dependent recommendations need web research or current source material you provide.
+Your AI client needs to read `SKILL.md` and its reference files and call Genshin Archive MCP. Calculations need a code execution tool, such as a Python sandbox or terminal. Advice about game mechanics also needs web research or current sources you provide.
 
-The instructions use capability descriptions rather than Hermes-only tool names. This is a portability design, not a claim of tested support for every AI client. Codex, Claude Code and Antigravity setup paths are documented in [client setup](references/clients.md). Their documented skill support is distinct from fresh-session runtime acceptance, which is still pending.
+[Client setup](references/clients.md) lists the documented skill locations for Codex, Claude Code and Antigravity. Fresh-session and end-to-end tests in those clients are still pending. The instructions describe required capabilities without depending on Hermes tool names.
 
-Without code execution, the assistant should give sourced facts and qualitative guidance rather than derived numbers. Without MCP, it should explain the missing connection and ask for an explicit export or the needed data. It must not claim that an export is a live archive connection.
+If code execution is unavailable, the assistant should give sourced facts and qualitative advice without calculating numbers itself. If MCP is unavailable, it should ask for the needed data or an export and identify that export as a dated source.
 
 ## Setup
 
-1. Set up Genshin Archive and connect its MCP through your AI host's supported connection settings. Follow the application's current documentation for the endpoint and authentication; do not paste credentials into a conversation or this repository.
-2. Download this repository and keep `SKILL.md`, `references/` and `resources/` together. If your host supports skill folders, add this folder using that host's documented installation method. Otherwise provide the files through its supported instruction/file mechanism and ask it to read the references when needed.
-3. Enable code execution for calculations and web research when current mechanics must be checked. Review the execution host's permissions before enabling tools.
-4. Ask the assistant to list the profiles available through MCP and identify your intended account. Then try a read-only build or tag lookup before requesting changes.
+1. Connect Genshin Archive MCP in your AI client's connection settings. Follow the application's current documentation for the endpoint and authentication. Keep credentials out of chat and this repository.
+2. Install the skill using your client's documented method. Keep `SKILL.md`, `references/` and `resources/` together. If the client has no skill-folder support, provide these files through its instruction or file mechanism.
+3. Allow code execution for calculations and web research when needed. Review the tool permissions before enabling them.
+4. Ask the assistant to identify your account through MCP. Start with a read-only build or tag lookup before requesting changes.
 
-Suggested first request:
+For example:
 
-> Use Genshin Archive Companion. Identify my account through MCP, read the relevant build and source date, and suggest improvements using my owned equipment. Execute any calculations in code. Do not change tags or refresh data unless I ask.
+> Use Genshin Archive Companion. Identify my account through MCP, read the relevant build and its source date, and suggest improvements using equipment I own. Run any calculations in code. Do not change tags or refresh data unless I ask.
 
-The skill instructions are in English; the assistant should answer in your language. If a needed goal, preference or account input is missing from the available data, it should ask you rather than invent a default. It should not require an unrelated questionnaire. The two READMEs cover the same setup and limitations.
+The skill is written in English. The assistant should answer in your language and ask focused questions when a missing goal, preference or account detail affects the answer. You do not need to fill out a full questionnaire.
 
 ## Persistence across conversations
 
-User preferences are not written into the shared skill. On every new invocation, the agent follows [the private-profile protocol](references/persistence.md) and reads `profile.json` from `~/.genshin-archive-companion/` on its execution host. An optional package-defined `GENSHIN_COMPANION_HOME` environment variable selects another absolute directory. This is a file protocol, not a built-in memory feature of any client.
+With your permission, the assistant saves stable preferences in a separate `profile.json` file under `~/.genshin-archive-companion/` on its execution host. The optional `GENSHIN_COMPANION_HOME` environment variable selects another absolute directory. The [profile protocol](references/persistence.md) tells the assistant how to load and update that file.
 
-On first use, the agent asks permission before creating a profile and saves only your approved stable preferences. It leaves unknown fields empty and asks about them only when needed. Account-specific preferences are separate; build/inventory data stays in Archive. Saved preferences are read in later conversations without editing the skill or resuming old chat history.
+At each new invocation, the assistant reads the saved preferences instead of relying on the previous chat. It asks before creating a profile, saves only approved preferences and leaves unknown fields empty. Account-specific preferences stay separate. Builds and inventory remain in Archive.
 
-Codex, Claude Code and Antigravity can use the same file when they can access the same execution-host directory. Separate machines, WSL, containers and cloud sessions do not share files automatically. File-access denial means session-only use; the agent must say so. Skill updates must not overwrite the private profile. Installing this source package does not create a real player profile, alter client settings or connect MCP automatically.
+Codex, Claude Code and Antigravity can share a profile if they can access the same directory. Separate computers, WSL, containers and cloud sessions do not share files automatically. If file access is denied, the assistant must explain that preferences will apply only to the current session.
 
-See [client setup](references/clients.md) for supported discovery locations and optional consent-based routing instructions. Use [fresh-session acceptance](tests/manual-clients.md) to test two independent conversations, profile corrections, account separation and cross-client reads. Offline tests check structure and JSON behavior, not LLM compliance.
+Keep the profile outside the installed skill and source checkout so updates do not overwrite it or put it into Git. Installing the package does not create a player profile, change client settings or connect MCP automatically. Optional routing instructions are described in [client setup](references/clients.md).
+
+Use the [client acceptance checklist](tests/manual-clients.md) to test saving preferences, reading them in a new conversation, changing them and sharing them between clients. Offline tests cannot establish whether an AI client follows these instructions.
 
 ## MCP updates
 
-The assistant must inspect the currently exposed tool descriptions and parameter schemas. The reference lists familiar tool names as a starting point, not a frozen list of supported operations. New operations can be used if they are exposed and authorized. Renamed tools or changed data semantics may require a skill update.
+The assistant checks the connected server's current tool descriptions and parameter schemas. Tool names in the reference are starting points. New operations can be used when the server exposes them and you authorize them. Renamed tools or changed data meanings may require a skill update.
 
-Loading new tool definitions depends on your host. Updating the application alone does not prove that an existing conversation sees its new tools. The skill does not update itself or the application.
+Your client controls when new tool definitions become available. Updating Genshin Archive does not prove that an open conversation has loaded them. This skill updates neither itself nor the application.
 
 ## Privacy and limits
 
-Only fetch the account data needed for the task. Keep changing account records in the archive rather than a duplicate memory/database. Stable preferences use the separate private profile with your permission. Do not put the generated profile in the source checkout or install folder; keep it out of Git and share only fields you intend the active assistant to read.
+The assistant should fetch only the data needed for your question. Keep changing account records in Archive and approved stable preferences in the private profile. Do not commit that profile or store it in the installation folder.
 
-An AI host may send tool results to its model provider. Self-hosting Genshin Archive does not by itself make the whole conversation local or private. Check the host/provider's data policy before sharing account data. Keep tokens, passwords and cookies out of prompts, generated scripts, logs and committed files.
+Your AI client may send tool results to its model provider. Self-hosting Genshin Archive does not make the whole conversation local. Check your client's and provider's data policies before sharing account data. Keep tokens, passwords and cookies out of prompts, generated scripts, logs and committed files.
 
-Archived data can be stale or incomplete. Inventory imports and character snapshots can differ. Missing fields do not automatically mean zero, and an absent item does not automatically mean you do not own it.
+Archived records can be old or incomplete. Inventory imports and character snapshots may describe different dates. An absent field may be unknown rather than zero, and an absent item may still be something you own.
 
-Executed code can still use the wrong formula or assumptions. This package is not a simulator or a guarantee of optimal builds, exact farming outcomes or endgame clears. It provides no technical permission enforcement; the host and server remain responsible for tool access. It does not authorize in-game control, automatic account changes, imports or application development.
+Code can execute correctly while using the wrong formula. The skill does not guarantee optimal builds, farming results or endgame clears. Tool permissions remain the client's and server's responsibility. The instructions grant no permission to control the game, change account data automatically, import files or develop the application.
 
 ## Files
 
-- `SKILL.md`: entry point, workflow and safety boundaries.
+- `SKILL.md`: main workflow and boundaries.
 - `references/mcp-data.md`: account selection, data interpretation and authorized writes.
-- `references/analysis.md`: calculation, equipment, team and investment rules.
-- `references/persistence.md`: private-profile protocol, consent and safe updates.
-- `references/clients.md`: Codex, Claude Code and Antigravity setup and documented/runtime support status.
-- `resources/profile.example.json`, `resources/profile.schema.json`: empty template and schema, without player defaults.
-- `tests/`: offline packaging/profile checks and a manual client acceptance checklist, not a game-formula test suite.
+- `references/analysis.md`: calculations, equipment, teams and investment decisions.
+- `references/persistence.md`: profile storage, consent and updates.
+- `references/clients.md`: client setup and verification status.
+- `resources/profile.example.json`, `resources/profile.schema.json`: empty profile template and schema.
+- `tests/`: offline checks and the manual client acceptance checklist. These do not test game formulas.
 - `NOTICE`: origin and attribution.
 - `LICENSE`: MIT terms.
 
@@ -85,7 +87,7 @@ Run the offline checks from the repository root with Python 3.9 or later:
 python3 -m unittest discover -s tests -v
 ```
 
-Keep both READMEs aligned. Do not add personal account data, hardcoded character formulas or host-specific credentials. Changes to this package do not update any separately installed personal skill.
+Update both READMEs together. Keep personal account data, hardcoded character formulas and client credentials out of the package. Updating this repository does not update separately installed personal skills.
 
 ## License
 
