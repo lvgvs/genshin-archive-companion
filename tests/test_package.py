@@ -116,6 +116,21 @@ class PackageTests(unittest.TestCase):
         self.assertIn("(README.tr.md)", en)
         self.assertIn("(README.md)", tr)
 
+    def test_tag_management_and_export_are_documented(self):
+        source = text("references/mcp-data.md")
+        for tool in ("create_tag", "update_tag", "delete_tag", "export_good"):
+            self.assertIn("`" + tool + "`", source)
+        self.assertIn("Obtain explicit user confirmation for that exact deletion", source)
+        self.assertNotIn("Creation, deletion, renaming, description/color editing", source)
+
+    def test_hermes_installation_is_profile_aware(self):
+        source = text("references/clients.md")
+        self.assertIn("$HERMES_HOME/skills/genshin-archive-companion/", source)
+        self.assertIn("normal security scan", source)
+        self.assertIn("has not been acceptance-tested in Hermes", source)
+        for readme in ("README.md", "README.tr.md"):
+            self.assertIn("https://github.com/lvgvs/genshin-archive#assistant-setup", text(readme))
+
     def test_license_and_attribution(self):
         self.assertIn("MIT License", text("LICENSE"))
         self.assertIn("Hermes Agent", text("NOTICE"))

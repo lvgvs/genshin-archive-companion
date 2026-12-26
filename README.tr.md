@@ -22,13 +22,13 @@ Paket, skill talimatları, boş bir tercih profili şablonu, şema ve çevrimdı
 
 Kullandığın yapay zeka istemcisi `SKILL.md` ile referans dosyalarını okuyabilmeli ve Genshin Archive MCP'sini çağırabilmeli. Hesaplar için Python sandbox'ı veya terminal gibi bir kod çalıştırma aracı gerekir. Oyun mekaniklerine dayanan önerilerde web araştırması ya da senin sağladığın güncel kaynaklar da gerekir.
 
-Codex, Claude Code ve Antigravity'nin belgelerinde belirtilen skill yolları [istemci kurulumunda](references/clients.md) yer alır. Bu istemcilerde yeni sohbet ve uçtan uca kullanım testleri henüz bekliyor. Talimatlar Hermes'e özel araç adlarına bağlı kalmadan gereken yetenekleri tarif eder.
+Codex, Claude Code, Antigravity ve Hermes'in belgelerinde belirtilen skill yolları [istemci kurulumunda](references/clients.md) yer alır. Codex'te yeni sohbette tercih okuma, kayıt izni sınırları ve MCP verileriyle hesaplama için kullanıcı tarafından bildirilen test sonuçları var. Bunlar tam istemci kabulü anlamına gelmez. Diğer istemcilerin kabul testleri henüz yapılmadı. Talimatlar Hermes'e özel araç adlarına bağlı kalmadan gereken yetenekleri tarif eder.
 
 Kod çalıştırma yoksa asistan sayıları kendisi hesaplamadan kaynaklı bilgi ve nitel öneri sunmalı. MCP yoksa gereken veriyi veya dışa aktarım dosyasını istemeli, bu dosyayı da tarihli bir kaynak olarak belirtmeli.
 
 ## Kurulum
 
-1. Genshin Archive MCP'sini yapay zeka istemcinin bağlantı ayarlarından bağla. Endpoint ve kimlik doğrulama için uygulamanın güncel belgelerini izle. Kimlik bilgilerini sohbete veya bu depoya koyma.
+1. Genshin Archive MCP'sini yapay zeka istemcinin bağlantı ayarlarından bağla. Endpoint ve kimlik doğrulama için Genshin Archive'ın [asistan kurulumu](https://github.com/lvgvs/genshin-archive#assistant-setup) bölümünü izle. Kimlik bilgilerini sohbete veya bu depoya koyma.
 2. İstemcin depo indirip yerel dosya yazabiliyorsa skill'i sohbetten kurmasını isteyebilirsin: “https://github.com/lvgvs/genshin-archive-companion adresindeki skill'i referansları ve kaynak dosyalarıyla birlikte tam haliyle bu istemcinin doğru skill klasörüne kur. Kurulan dosyaları doğrula ve kullanmak için yeni sohbet açmam gerekip gerekmediğini söyle.” Kurulum, istemcinin araçlarına ve izinlerine bağlıdır. İstersen belgelerinde anlatılan kurulum yöntemini de kullanabilirsin. `SKILL.md`, `references/` ve `resources/` birlikte kalmalı. İstemcin skill klasörlerini desteklemiyorsa bu dosyaları talimat veya dosya ekleme yöntemiyle ver.
 3. Hesaplar için kod çalıştırmayı, gerektiğinde de web araştırmasını aç. Araçları açmadan önce izinlerini incele.
 4. Asistandan hesabını MCP üzerinden belirlemesini iste. Değişiklik istemeden önce salt okunur bir build veya etiket sorgusuyla başla.

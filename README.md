@@ -22,13 +22,13 @@ The package contains skill instructions, an empty preference-profile template an
 
 Your AI client needs to read `SKILL.md` and its reference files and call Genshin Archive MCP. Calculations need a code execution tool, such as a Python sandbox or terminal. Advice about game mechanics also needs web research or current sources you provide.
 
-[Client setup](references/clients.md) lists the documented skill locations for Codex, Claude Code and Antigravity. Fresh-session and end-to-end tests in those clients are still pending. The instructions describe required capabilities without depending on Hermes tool names.
+[Client setup](references/clients.md) lists the documented skill locations for Codex, Claude Code, Antigravity and Hermes. Codex has user-reported checks of fresh-session preference loading, consent boundaries and MCP-backed calculations; these do not establish full client acceptance. Other clients still await acceptance testing. The instructions describe required capabilities without depending on Hermes tool names.
 
 If code execution is unavailable, the assistant should give sourced facts and qualitative advice without calculating numbers itself. If MCP is unavailable, it should ask for the needed data or an export and identify that export as a dated source.
 
 ## Setup
 
-1. Connect Genshin Archive MCP in your AI client's connection settings. Follow the application's current documentation for the endpoint and authentication. Keep credentials out of chat and this repository.
+1. Connect Genshin Archive MCP in your AI client's connection settings. Follow Genshin Archive's [Assistant setup](https://github.com/lvgvs/genshin-archive#assistant-setup) for the endpoint and authentication. Keep credentials out of chat and this repository.
 2. If your client can download repositories and write local files, you can ask it to install the skill in chat: “Install the complete skill from https://github.com/lvgvs/genshin-archive-companion in the correct skill directory for this client, including its references and resources. Verify the installed files and tell me whether I need to open a new conversation to use it.” Installation depends on the client's tools and permissions. You can also use its documented installation method. Keep `SKILL.md`, `references/` and `resources/` together. If the client has no skill-folder support, provide these files through its instruction or file mechanism.
 3. Allow code execution for calculations and web research when needed. Review the tool permissions before enabling them.
 4. Ask the assistant to identify your account through MCP. Start with a read-only build or tag lookup before requesting changes.

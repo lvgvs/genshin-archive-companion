@@ -12,7 +12,7 @@ A complementary skill for Genshin Archive. Use its MCP data to advise on Genshin
 
 ## Conversation startup and persistence
 
-Before personalizing advice in each new conversation, read [the private-profile protocol](references/persistence.md) and load the resolved `profile.json`. The shared skill stays unchanged; user preferences live separately, outside the installed package. A missing file or denied access means ask only for needed information and offer consent-based storage, never assume author defaults. Re-read after context loss. Use [client setup](references/clients.md) for Codex, Claude Code and Antigravity installation and acceptance status.
+Before personalizing advice in each new conversation, read [the private-profile protocol](references/persistence.md) and load the resolved `profile.json`. The shared skill stays unchanged; user preferences live separately, outside the installed package. A missing file or denied access means ask only for needed information and offer consent-based storage, never assume author defaults. Re-read after context loss. Use [client setup](references/clients.md) for Codex, Claude Code, Antigravity and Hermes installation and acceptance status.
 
 ## When to Use
 

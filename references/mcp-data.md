@@ -14,8 +14,11 @@ Read the tools and schemas the host exposes. Names below describe the interface 
 | Find artifacts | `list_artifacts` | Use current filters and inspect pagination/truncation if present. Search inventory separately from reading recorded equipped pieces. |
 | Refresh showcase data | `refresh_profile` | Check current documented scope and cooldown. A successful trigger alone does not prove fresh data arrived. Read back the relevant character and date. |
 | Change tag membership | `tag_character`, `untag_character` | Use only when exposed and authorized. Discover accepted cardinality; do not assume single-item or bulk support. |
+| Create or edit a tag | `create_tag`, `update_tag` | Check the current name, description and color fields. Change only what the user requested; editing a tag does not imply changing its memberships. |
+| Delete a tag | `delete_tag` | Explain that deletion also removes the tag from every assigned character. Obtain explicit user confirmation for that exact deletion before calling the tool; verify the tag and affected memberships afterward. |
+| Export equipment and builds | `export_good` | Check the current export scope and omissions. Return the download path supplied by the tool; do not claim the file was downloaded, imported or installed unless that separate action was authorized and verified. |
 
-Creation, deletion, renaming, description/color editing, notes, imports and settings may have no MCP equivalent. Discover support instead of permanently declaring it present or absent. Use the UI as a user-operated alternative when the MCP lacks an operation. Do not open repository files or operate the application as an unrequested workaround.
+Character notes, imports and application settings may have no MCP equivalent. Discover support instead of permanently declaring it present or absent. Use the UI as a user-operated alternative when the MCP lacks an operation. Do not open repository files or operate the application as an unrequested workaround.
 
 ## Read the minimum relevant data
 

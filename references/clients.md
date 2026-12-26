@@ -14,12 +14,15 @@ Set up Genshin Archive MCP using the client's supported connection mechanism. Do
 | --- | --- | --- |
 | Codex | `~/.agents/skills/genshin-archive-companion/` | `.agents/skills/genshin-archive-companion/` within the relevant project scope |
 | Claude Code | `~/.claude/skills/genshin-archive-companion/` | `.claude/skills/genshin-archive-companion/` |
+| Hermes | `$HERMES_HOME/skills/genshin-archive-companion/` in the active profile; `~/.hermes/skills/genshin-archive-companion/` for the default profile | Use the active profile location; do not assume another client's workspace directory is scanned |
 | Antigravity App / CLI | `~/.gemini/config/skills/genshin-archive-companion/` (also documented shared `~/.agents/skills/` with precedence caveats) | `.agents/skills/genshin-archive-companion/` |
 | Antigravity standalone IDE | `~/.gemini/config/skills/genshin-archive-companion/` | `.agents/skills/genshin-archive-companion/` |
 
 `~` means the actual execution user's home. Check current client documentation and installed version before choosing a path; cloud/mobile and remote sessions may use a different filesystem. Do not claim cross-device persistence from a desktop-only installation.
 
 Explicit invocation: Codex can use `$genshin-archive-companion`; Claude Code and Antigravity support `/genshin-archive-companion` in their documented skill interfaces. A natural-language request naming the skill can also be used when the host supports it. Tool definitions/reloads follow the host's behavior, not this package's assumptions.
+
+For Hermes, use its supported Skills Hub installation flow for the GitHub package. Select the intended profile first, keep the normal security scan, and verify that the installed package includes `references/` and `resources/`. A named profile uses its own Hermes home; installing into the default profile does not establish installation in every profile. Confirm discovery by loading the installed skill. This public package has not been acceptance-tested in Hermes; a separately customized personal skill is not the same installation.
 
 ## Optional persistent routing
 
@@ -37,17 +40,19 @@ Ask permission before adding this pointer. Merge into the existing file without 
 
 ## Support status
 
-| Capability | Codex | Claude Code | Antigravity |
-| --- | --- | --- | --- |
-| Skill file structure and discovery | Documented | Documented | Documented |
-| Persistent instruction routing | Documented | Documented | Documented |
-| Shared private profile protocol | Defined by this package | Defined by this package | Defined by this package |
-| Fresh-session profile behavior in an actual client | User acceptance pending | User acceptance pending | User acceptance pending |
-| MCP + calculation + profile end-to-end workflow | User acceptance pending | User acceptance pending | User acceptance pending |
+| Capability | Codex | Claude Code | Antigravity | Hermes |
+| --- | --- | --- | --- | --- |
+| Skill file structure and discovery | Documented | Documented | Documented | Documented |
+| Persistent instruction routing | Documented | Documented | Documented | Not covered here; use normal skill discovery |
+| Shared private profile protocol | Defined by this package | Defined by this package | Defined by this package | Defined by this package |
+| Fresh-session profile behavior in an actual client | User-reported pass; version not recorded | User acceptance pending | User acceptance pending | User acceptance pending |
+| MCP + calculation + profile end-to-end workflow | User-reported limited pass; full checklist pending | User acceptance pending | User acceptance pending | User acceptance pending |
 
 Do not relabel documented compatibility as runtime-tested support. Record the actual client/version and outcomes when running [manual acceptance](../tests/manual-clients.md). Passing packaging/schema tests alone is insufficient.
 
 ## Official documentation
+
+- [Hermes skills and installation](https://hermesagent.com/docs/user-guide/features/skills)
 
 - [Codex skills](https://developers.openai.com/codex/skills/)
 - [Codex persistent instructions](https://developers.openai.com/codex/guides/agents-md/)
