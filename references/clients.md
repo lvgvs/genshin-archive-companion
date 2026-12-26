@@ -24,6 +24,16 @@ Explicit invocation: Codex can use `$genshin-archive-companion`; Claude Code and
 
 For Hermes, use its supported Skills Hub installation flow for the GitHub package. Select the intended profile first, keep the normal security scan, and verify that the installed package includes `references/` and `resources/`. A named profile uses its own Hermes home; installing into the default profile does not establish installation in every profile. Confirm discovery by loading the installed skill. This public package has not been acceptance-tested in Hermes; a separately customized personal skill is not the same installation.
 
+## Hermes skill lock
+
+Hermes can revise installed skills through background self-improvement and curator work. Those edits may introduce local assumptions or drift from the published instructions. Lock this skill if you prefer to keep its installed content unchanged by the agent.
+
+Run `hermes curator lock genshin-archive-companion` in the intended profile. For a named profile, use `hermes -p PROFILE curator lock genshin-archive-companion`, replacing `PROFILE` with its name. Check the result with `hermes -p PROFILE curator status` (omit `-p PROFILE` for the default profile).
+
+The lock also blocks ordinary agent edits to the skill; it does not stop the skill from reading MCP data or using the separate private preference profile. It is optional and this package does not enable it automatically. A curator pin prevents archival; it is not an edit lock.
+
+Before an intentional content update, unlock it yourself with `hermes -p PROFILE curator unlock genshin-archive-companion`, update and review the package, then lock it again. The agent cannot lift the lock. Keep the private preference profile outside the skill directory throughout the update.
+
 ## Optional persistent routing
 
 A normal skill invocation can read the profile without any global rule changes. If the user wants reliable routing for Genshin questions, offer a short, Genshin-scoped pointer in an existing persistent instruction file:

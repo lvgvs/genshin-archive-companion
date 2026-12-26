@@ -128,8 +128,15 @@ class PackageTests(unittest.TestCase):
         self.assertIn("$HERMES_HOME/skills/genshin-archive-companion/", source)
         self.assertIn("normal security scan", source)
         self.assertIn("has not been acceptance-tested in Hermes", source)
-        for readme in ("README.md", "README.tr.md"):
-            self.assertIn("https://github.com/lvgvs/genshin-archive#assistant-setup", text(readme))
+        links = {
+            "README.md": "https://github.com/lvgvs/genshin-archive#assistant-setup",
+            "README.tr.md": "https://github.com/lvgvs/genshin-archive/blob/main/README.tr.md#asistan-kurulumu",
+        }
+        for readme, target in links.items():
+            self.assertIn(target, text(readme))
+            self.assertIn("references/clients.md#hermes-skill-lock", text(readme))
+        self.assertIn("hermes -p PROFILE curator lock genshin-archive-companion", source)
+        self.assertIn("The agent cannot lift the lock", source)
 
     def test_license_and_attribution(self):
         self.assertIn("MIT License", text("LICENSE"))
