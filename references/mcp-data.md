@@ -51,6 +51,12 @@ For Traveler or any variant character, select the returned variant/element key. 
 
 ## Groups and authorized edits
 
+Tags are the user's groups of owned characters, such as favorites, characters they avoid or characters ready for a team. The tag description defines what membership means. Keep these groups in tags, not in the private profile or in client memory, so there is one list to maintain.
+
+When the user states a lasting group ("I love Xiao", "I never use Dehya"), read the current tags first. If a tag's name or description fits, offer to add the character to it. Otherwise offer to create a tag whose description says what membership means, in at most 200 characters; never create a tag without a description. Make the change only after the user agrees, then read it back. Do not offer tags for a one-off team choice or in every conversation, and do not create a near-duplicate of an existing tag.
+
+A character the user does not own yet cannot be tagged. With storage consent, record it in the profile's `wanted_characters` ([persistence](persistence.md)). When MCP later shows that character in the archive, offer to move it to a tag and remove it from the list.
+
 Read actual tag descriptions; do not assume that "built" means fully optimized, that a favorite means investment priority or that groups are mutually exclusive. If a description leaves a decision-relevant ambiguity, ask. Do not classify new characters merely because they have appeared in the archive.
 
 Before a write, identify the exact account, character/tag and intended change. Use only the fields and single/bulk form supported by the current schema. If batching is rejected by the host, use supported separate calls rather than repeatedly submitting the same invalid batch.

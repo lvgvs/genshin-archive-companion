@@ -37,7 +37,7 @@ Supported preference keys:
 | `spoiler_policy` | string | User's stated spoiler boundaries. Do not store changing quest progress as an enduring fact. |
 | `investment_priority` | string | User's own priority/tradeoff description; no preset meta-first rule. |
 | `spending_approach` | string | General spending boundary, not a live currency balance or payment information. |
-| `preferred_characters`, `avoided_characters` | array of strings | User-stated preferences, not tag memberships or a roster copy. |
+| `wanted_characters` | array of strings | Characters the user wants but does not own yet. Remove an entry once MCP shows the character in the archive. Groups of owned characters, such as favorites or avoided characters, are Archive tags, not profile fields. |
 | `content_goals` | array of strings | Intended content/goals; not a permanent claim about an ongoing event cycle. |
 | `playstyle`, `comfort_constraints` | string or array as defined by the schema | User-stated playstyle and accessibility/comfort needs. |
 

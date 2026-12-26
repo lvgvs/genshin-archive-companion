@@ -51,8 +51,7 @@
         "investment_priority": {"$ref": "#/$defs/textPreference"},
         "spending_approach": {"$ref": "#/$defs/textPreference"},
         "playstyle": {"$ref": "#/$defs/textPreference"},
-        "preferred_characters": {"$ref": "#/$defs/listPreference"},
-        "avoided_characters": {"$ref": "#/$defs/listPreference"},
+        "wanted_characters": {"$ref": "#/$defs/listPreference"},
         "content_goals": {"$ref": "#/$defs/listPreference"},
         "comfort_constraints": {"$ref": "#/$defs/listPreference"}
       }

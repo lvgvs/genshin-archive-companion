@@ -13,8 +13,9 @@
 - Yeni farm önermeden önce eldeki parçaları karşılaştırır. Takımların aynı ekipmana ihtiyaç duyup duymadığını kontrol eder.
 - Asistanın hesapları kodla yapmasını, formülleri de karaktere ve soruya göre seçmesini ister.
 - Mevcut sonuçları, belirsiz geliştirmeleri ve en iyi ihtimali ayrı değerlendirir.
-- Hedeflerini, harcama sınırlarını, sevdiğin karakterleri ve spoiler tercihlerini esas alır. Gereken bir bilgi eksikse sana sorar.
-- İstediğin etiket değişikliğinin MCP'de desteklenip desteklenmediğini kontrol eder. İşlemden sonra sonucu tekrar okuyup doğrular.
+- Hedeflerini, harcama sınırlarını ve spoiler tercihlerini esas alır. Gereken bir bilgi eksikse sana sorar.
+- Favoriler gibi karakter gruplarını Archive'daki etiketlerinden okur. Kalıcı bir gruptan söz edersen karakteri uygun bir etikete eklemeyi ya da açıklamalı yeni bir etiket açmayı önerir.
+- Etiket değişikliğinden önce MCP'de gereken aracın olup olmadığına bakar, değişikliği sen onaylayınca yapar ve sonucu tekrar okuyup doğrular.
 
 Paket, skill talimatları, boş bir tercih profili şablonu, şema ve çevrimdışı testler içerir. Genshin Archive bağlantısını ve asistanın araçlarını sen kurarsın. Pakette oyun dosyası, scanner veya hazır hasar hesaplayıcı yoktur. Genshin Archive'ı kurmaz ya da değiştirmez.
 
@@ -45,7 +46,7 @@ Skill İngilizce yazılmıştır. Asistan senin dilinde yanıt vermeli. Eksik bi
 
 Asistan, izin verdiğinde kalıcı tercihlerini çalıştığı makinedeki `~/.genshin-archive-companion/` klasöründe ayrı bir `profile.json` dosyasına kaydeder. İsteğe bağlı `GENSHIN_COMPANION_HOME` ortam değişkeniyle başka bir mutlak klasör seçebilirsin. Dosyanın nasıl okunup güncelleneceği [profil protokolünde](references/persistence.md) yazılıdır.
 
-Asistan her yeni kullanımda önceki sohbete güvenmek yerine kayıtlı tercihleri okur. Profil oluşturmadan önce izin ister, yalnız onayladığın tercihleri kaydeder ve bilinmeyen alanları boş bırakır. Hesaba özel tercihler ayrı tutulur. Build ve envanter verileri Archive'da kalır.
+Asistan her yeni kullanımda önceki sohbete güvenmek yerine kayıtlı tercihleri okur. Profil oluşturmadan önce izin ister, yalnız onayladığın tercihleri kaydeder ve bilinmeyen alanları boş bırakır. Hesaba özel tercihler ayrı tutulur. Build, envanter ve karakter grupları Archive'da kalır. Profil yalnızca istediğin ama henüz sahip olmadığın karakterleri tutar, çünkü bunlar etiketlenemez.
 
 Codex, Claude Code ve Antigravity aynı klasöre erişebiliyorsa ortak profil kullanabilir. Ayrı bilgisayarlar, WSL, container'lar ve bulut oturumları dosyaları kendiliğinden paylaşmaz. Dosyaya erişim reddedilirse asistan tercihlerin yalnız o sohbette kullanılabileceğini açıklamalı.
 

@@ -13,8 +13,9 @@ A complementary AI skill for [Genshin Archive](https://github.com/lvgvs/genshin-
 - Compares gear you own before recommending more farming and checks whether teams need the same equipment.
 - Requires the assistant to run calculations in code and choose formulas that fit the character and question.
 - Separates current results from uncertain upgrades and best-case outcomes.
-- Uses your goals, spending limits, favorite characters and spoiler preferences. If a needed detail is missing, it asks you.
-- Checks the available MCP tools before a requested tag change, then reads the result back to verify it.
+- Uses your goals, spending limits and spoiler preferences. If a needed detail is missing, it asks you.
+- Reads character groups such as favorites from your Archive tags. When you mention a lasting group, it offers to add the character to a matching tag or to create one with a description.
+- Checks the available MCP tools before a tag change, makes it only after you agree, then reads the result back to verify it.
 
 The package contains skill instructions, an empty preference-profile template and schema, and offline tests. You supply the Genshin Archive connection and the assistant's tools. It includes no game assets, scanner or bundled damage calculator, and does not install or modify Genshin Archive.
 
@@ -45,7 +46,7 @@ The skill is written in English. The assistant should answer in your language an
 
 With your permission, the assistant saves stable preferences in a separate `profile.json` file under `~/.genshin-archive-companion/` on its execution host. The optional `GENSHIN_COMPANION_HOME` environment variable selects another absolute directory. The [profile protocol](references/persistence.md) tells the assistant how to load and update that file.
 
-At each new invocation, the assistant reads the saved preferences instead of relying on the previous chat. It asks before creating a profile, saves only approved preferences and leaves unknown fields empty. Account-specific preferences stay separate. Builds and inventory remain in Archive.
+At each new invocation, the assistant reads the saved preferences instead of relying on the previous chat. It asks before creating a profile, saves only approved preferences and leaves unknown fields empty. Account-specific preferences stay separate. Builds, inventory and character groups remain in Archive. The profile keeps only characters you want but don't own yet, because those can't be tagged.
 
 Codex, Claude Code and Antigravity can share a profile if they can access the same directory. Separate computers, WSL, containers and cloud sessions do not share files automatically. If file access is denied, the assistant must explain that preferences will apply only to the current session.
 

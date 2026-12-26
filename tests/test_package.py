@@ -138,6 +138,16 @@ class PackageTests(unittest.TestCase):
         self.assertIn("hermes -p PROFILE curator lock genshin-archive-companion", source)
         self.assertIn("The agent cannot lift the lock", source)
 
+    def test_character_groups_live_in_tags(self):
+        schema = text("resources/profile.schema.json")
+        self.assertNotIn("preferred_characters", schema)
+        self.assertNotIn("avoided_characters", schema)
+        self.assertIn("wanted_characters", schema)
+        rules = text("references/mcp-data.md")
+        self.assertIn("Tags are the user's groups of owned characters", rules)
+        self.assertIn("never create a tag without a description", rules)
+        self.assertIn("only after the user agrees", rules)
+
     def test_license_and_attribution(self):
         self.assertIn("MIT License", text("LICENSE"))
         self.assertIn("Hermes Agent", text("NOTICE"))
