@@ -29,7 +29,7 @@ Kod çalıştırma yoksa asistan sayıları kendisi hesaplamadan kaynaklı bilgi
 ## Kurulum
 
 1. Genshin Archive MCP'sini yapay zeka istemcinin bağlantı ayarlarından bağla. Endpoint ve kimlik doğrulama için uygulamanın güncel belgelerini izle. Kimlik bilgilerini sohbete veya bu depoya koyma.
-2. Skill'i istemcinin belgelerinde anlatılan yöntemle kur. `SKILL.md`, `references/` ve `resources/` birlikte kalmalı. İstemcin skill klasörlerini desteklemiyorsa bu dosyaları talimat veya dosya ekleme yöntemiyle ver.
+2. İstemcin depo indirip yerel dosya yazabiliyorsa skill'i sohbetten kurmasını isteyebilirsin: “https://github.com/lvgvs/genshin-archive-companion adresindeki skill'i referansları ve kaynak dosyalarıyla birlikte tam haliyle bu istemcinin doğru skill klasörüne kur. Kurulan dosyaları doğrula ve kullanmak için yeni sohbet açmam gerekip gerekmediğini söyle.” Kurulum, istemcinin araçlarına ve izinlerine bağlıdır. İstersen belgelerinde anlatılan kurulum yöntemini de kullanabilirsin. `SKILL.md`, `references/` ve `resources/` birlikte kalmalı. İstemcin skill klasörlerini desteklemiyorsa bu dosyaları talimat veya dosya ekleme yöntemiyle ver.
 3. Hesaplar için kod çalıştırmayı, gerektiğinde de web araştırmasını aç. Araçları açmadan önce izinlerini incele.
 4. Asistandan hesabını MCP üzerinden belirlemesini iste. Değişiklik istemeden önce salt okunur bir build veya etiket sorgusuyla başla.
 
