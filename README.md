@@ -3,7 +3,7 @@
 [Türkçe](README.tr.md)
 
 > [!NOTE]
-> Developed with AI assistance from Hermes Agent using GPT-6.1 Sol. An assistant can still miss instructions or use the wrong formula. Check its assumptions before relying on a recommendation.
+> Developed with AI coding assistants. An assistant using this skill can still miss instructions or use the wrong formula. Check its assumptions before relying on a recommendation.
 
 A complementary AI skill for [Genshin Archive](https://github.com/lvgvs/genshin-archive). It guides an assistant through using your archived account data for Genshin Impact teams, builds, equipment comparisons and investment plans.
 

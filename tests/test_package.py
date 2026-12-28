@@ -110,7 +110,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(re.findall(r'^## (.+)$', tr, re.M), [p[1] for p in pairs])
         self.assertEqual(re.findall(r'```[^\n]*\n(.*?)```', en, re.S), re.findall(r'```[^\n]*\n(.*?)```', tr, re.S))
         self.assertEqual(set(re.findall(r'`([^`]+)`', en)), set(re.findall(r'`([^`]+)`', tr)))
-        for token in ("https://github.com/lvgvs/genshin-archive", "GPT-6.1 Sol", "[!NOTE]", "HoYoverse"):
+        for token in ("https://github.com/lvgvs/genshin-archive", "[!NOTE]", "HoYoverse"):
             self.assertIn(token, en)
             self.assertIn(token, tr)
         self.assertIn("(README.tr.md)", en)

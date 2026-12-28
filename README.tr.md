@@ -3,7 +3,7 @@
 [English](README.md)
 
 > [!NOTE]
-> Hermes Agent üzerinden GPT-6.1 Sol'un yapay zeka desteğiyle geliştirildi. Asistan talimatları atlayabilir veya yanlış formül kullanabilir. Bir öneriye güvenmeden önce dayandığı varsayımları kontrol et.
+> Yapay zeka kodlama asistanlarıyla geliştirildi. Bu skill'i kullanan bir asistan da talimatları atlayabilir veya yanlış formül kullanabilir. Bir öneriye güvenmeden önce dayandığı varsayımları kontrol et.
 
 [Genshin Archive](https://github.com/lvgvs/genshin-archive) için tamamlayıcı bir yapay zeka skill'i. Asistanın arşivdeki hesap verilerini kullanarak Genshin Impact takımlarını, build'lerini ve ekipmanını değerlendirmesi, yatırım planı önermesi için çalışma kuralları içerir.
 
