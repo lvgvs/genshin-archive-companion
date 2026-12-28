@@ -11,7 +11,9 @@ Read the tools and schemas the host exposes. Names below describe the interface 
 | Read a character | `get_build` | Inspect the latest recorded build or an explicitly selected historical snapshot. Check source, time, element, weapon, talents, panel, pieces and any warning fields. |
 | Inspect changes | `get_build_history` | Use snapshot IDs and dates; historical records are not a current combined build. |
 | Find weapon copies | `list_weapons` | Check source, coverage, import date, holders, level, refinement and physical copy identity where available. |
-| Find artifacts | `list_artifacts` | Use current filters and inspect pagination/truncation if present. Search inventory separately from reading recorded equipped pieces. |
+| Find artifacts | `list_artifacts` | Use current filters and inspect pagination/truncation if present. Search inventory separately from reading recorded equipped pieces. Read each piece's lock state and any unactivated substat where the schema supplies them. |
+| Read materials | `list_inventory` | Check the import date and section/search scope. Crafting tiers and maximums after crafting are separate options for each tier; do not add them together. |
+| Cost an upgrade | `upgrade_cost` | Use it for level, talent and weapon costs instead of adding material tables yourself. Check the starting state it reports, which items have an unknown owned count and what it excludes. |
 | Refresh showcase data | `refresh_profile` | Check current documented scope and cooldown. A successful trigger alone does not prove fresh data arrived. Read back the relevant character and date. |
 | Change tag membership | `tag_character`, `untag_character` | Use only when exposed and authorized. Discover accepted cardinality; do not assume single-item or bulk support. |
 | Create or edit a tag | `create_tag`, `update_tag` | Check the current name, description and color fields. Change only what the user requested; editing a tag does not imply changing its memberships. |
@@ -42,6 +44,10 @@ Explicit current user statements beat older snapshots, but do not silently rewri
 Missing means unknown unless the source/schema documents zero omission for that field. Missing characters or items are not necessarily unowned. Read known coverage before drawing ownership conclusions.
 
 Use structured names/keys. Resolve ambiguous localized names with reliable localization data or the user; do not guess or require an online lookup for an identity already established by MCP. Unknown refinement is unknown, not automatically R1.
+
+Lock state comes only from an inventory import. Before suggesting artifacts to discard or use as enhancement fodder, filter or check by lock where the schema supports it. Never treat an unknown lock as unlocked or safe to discard. An unactivated substat is known but not yet active; check how the current schema counts it before using it in roll counts or crit value.
+
+Material counts also come only from an inventory import. No import means unknown, not zero. An item missing from that import may still be unknown when the tool says the format doesn't carry it. Report the Mora cost as a cost; the user's Mora balance may be unknown. Ask before assuming random refunds from passives or element conversions that the tool excludes.
 
 Distinguish base talent levels from constellation or other bonuses. Use book-investment levels for material/crown planning and effective levels for calculations; do not add an already included bonus twice. Where artifact substats expose `upgrades`, check its definition: the reviewed interface counts enhancement hits after the initial roll, not all rolls.
 

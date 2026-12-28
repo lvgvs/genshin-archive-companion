@@ -1,7 +1,7 @@
 ---
 name: genshin-archive-companion
 description: "Use for Genshin advice with Genshin Archive MCP."
-version: 0.2.0
+version: 0.3.0
 author: lvgvs, Hermes Agent
 license: MIT
 ---

@@ -11,6 +11,7 @@ A complementary AI skill for [Genshin Archive](https://github.com/lvgvs/genshin-
 
 - Reads the relevant characters, builds, history, tags and equipment through Genshin Archive MCP, checking dates and data coverage.
 - Compares gear you own before recommending more farming and checks whether teams need the same equipment.
+- Reads your materials and upgrade costs from Genshin Archive when you plan levels and talents, and checks artifact locks before suggesting pieces to discard.
 - Requires the assistant to run calculations in code and choose formulas that fit the character and question.
 - Separates current results from uncertain upgrades and best-case outcomes.
 - Uses your goals, spending limits and spoiler preferences. If a needed detail is missing, it asks you.

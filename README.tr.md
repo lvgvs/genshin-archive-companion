@@ -11,6 +11,7 @@
 
 - Genshin Archive MCP'sinden soruyla ilgili karakterleri, build'leri, geçmişi, etiketleri ve ekipmanı okuyup kayıt tarihlerini ve veri kapsamını kontrol eder.
 - Yeni farm önermeden önce eldeki parçaları karşılaştırır. Takımların aynı ekipmana ihtiyaç duyup duymadığını kontrol eder.
+- Seviye ve yetenek planlarken malzemelerini ve yükseltme maliyetlerini Genshin Archive'dan okur. Atılacak parça önermeden önce artifact kilitlerine bakar.
 - Asistanın hesapları kodla yapmasını, formülleri de karaktere ve soruya göre seçmesini ister.
 - Mevcut sonuçları, belirsiz geliştirmeleri ve en iyi ihtimali ayrı değerlendirir.
 - Hedeflerini, harcama sınırlarını ve spoiler tercihlerini esas alır. Gereken bir bilgi eksikse sana sorar.
